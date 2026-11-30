@@ -19,9 +19,10 @@ write, validate and read receipts offline, without depending on HEY's servers.
 
 ## Why Robinhood Chain only
 
-HEY researches Robinhood Chain (chain id `4663`, CAIP-2 `eip155:4663`). The v1 schema itself
-accepts any positive `chainId` and is exported here unchanged, so it stays identical to the schema
-HEY publishes. The validator and the CLI add one rule on top: a receipt whose subject is on any
+HEY's agent answers, which receipts cite, are about Robinhood Chain (chain id `4663`, CAIP-2
+`eip155:4663`), HEY's home chain; HEY's agent contract does not serve Base. The v1 schema itself
+accepts any positive `chainId` and is exported here unchanged from the schema HEY published (see
+the note on the JSON Schema below). The validator and the CLI add one rule on top: a receipt whose subject is on any
 other chain is reported as **`unsupported_chain`** — an invalid receipt, exit code 1.
 
 ## Install
@@ -32,7 +33,7 @@ npm install @hey-research-lab/research-receipts
 npx -p @hey-research-lab/research-receipts hey-receipt --help
 ```
 
-Node.js 18 or newer. One runtime dependency: [`zod`](https://zod.dev) 3.
+Node.js 18 or newer. One runtime dependency: [`zod`](https://zod.dev) 4 (`^4.6.7`).
 
 ## Smallest working example
 
@@ -80,10 +81,12 @@ Evidence references are one of six kinds:
 | `external`           | Any other public `https://` URL and when it was read                                     |
 
 - JSON Schema (draft 2020-12): [`schema/agent-research-receipt.v1.json`](schema/agent-research-receipt.v1.json),
-  byte-for-byte the file HEY serves at
-  `https://heyresearch.xyz/schemas/agent-research-receipt.v1.json`. Also importable as
+  byte-for-byte the file HEY served at
+  `https://heyresearch.xyz/schemas/agent-research-receipt.v1.json` when 0.2.0 was released. HEY's
+  live file has since gained two additive changes this package does not carry yet: the
+  `chain_brief` capability and an optional `text` on a cited `hey_agent_answer`. Also importable as
   `@hey-research-lab/research-receipts/schema/agent-research-receipt.v1.json`.
-- Zod: `agentResearchReceiptSchema` (the schema HEY's validator runs), `evidenceRefSchema`.
+- Zod: `agentResearchReceiptSchema` (the schema HEY's validator ran at 0.2.0), `evidenceRefSchema`.
 - Types: `AgentResearchReceipt`, `EvidenceRef`.
 - Examples: `EXAMPLE_RECEIPT_OTHER_PROJECT`, `EXAMPLE_RECEIPT_HEY` (and the JSON files under
   [`fixtures/valid`](fixtures/valid)). The ids in them are illustrative.
@@ -151,7 +154,7 @@ Error codes in results: `invalid_json`, `payload_too_large`, `forbidden_key`, `t
 ## How it relates to HEY Research Lab
 
 The Zod schema, the examples and the evidence-id parser are extracted unchanged from HEY Research
-Lab's production code, and the JSON Schema is the one HEY publishes; tests hold the Zod schema and
+Lab's production code, and the JSON Schema is the one HEY published at the time; tests hold the Zod schema and
 the published JSON Schema to the same required fields, enums and verdicts. HEY's own validator
 remains the only place that can say whether a cited HEY id exists; this package checks shape and
 syntax offline and, on request, asks that validator. HEY's private quality gate stays
