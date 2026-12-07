@@ -20,7 +20,7 @@ write, validate and read receipts offline, without depending on HEY's servers.
 ## Why Robinhood Chain only
 
 HEY's agent answers, which receipts cite, are about Robinhood Chain (chain id `4663`, CAIP-2
-`eip155:4663`), HEY's home chain; HEY's agent contract does not serve Base. The v1 schema itself
+`eip155:4663`), HEY's home chain; HEY's agent contract does not serve Base, Ethereum or any other chain HEY publishes builders on. The v1 schema itself
 accepts any positive `chainId` and is exported here unchanged from the schema HEY published (see
 the note on the JSON Schema below). The validator and the CLI add one rule on top: a receipt whose subject is on any
 other chain is reported as **`unsupported_chain`** — an invalid receipt, exit code 1.
